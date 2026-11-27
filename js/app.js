@@ -176,15 +176,6 @@ setTool('select');
 render();
 
 if ('serviceWorker' in navigator) {
-  const previouslyControlled = !!navigator.serviceWorker.controller;
-  let reloading = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (previouslyControlled && !reloading) {
-      reloading = true;
-      if (typeof save === 'function') save();
-      location.reload();
-    }
-  });
   window.addEventListener('load', () => {
     navigator.serviceWorker
       .register('./sw.js', { updateViaCache: 'none' })
